@@ -3,7 +3,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Gemini 1.5 Flash](https://img.shields.io/badge/Google%20Gemini-1.5%20%2F%202.0%20Flash-4285F4?style=flat&logo=google&logoColor=white)](https://ai.google.dev)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-1.5%20%2F%202.0%20Flash-4285F4?style=flat&logo=google&logoColor=white)](https://ai.google.dev)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
 
 > **Autonomous industrial product data enrichment, visual spatial provenance, truth reconciliation, and zero-truncation dataset reasoning engine for modern industrial commerce.**
@@ -12,42 +12,42 @@
 
 ## 📌 Overview
 
-Industrial product catalogs are plagued by fragmented attributes, missing technical specifications, inconsistent units of measure (UOM), and hallucinated e-commerce data. **Parametric AI** solves this through an end-to-end autonomous pipeline that extracts, standardizes, verifies, and reasons over technical product data at enterprise scale.
+Industrial product catalogs are plagued by fragmented attributes, missing technical specifications, inconsistent units of measure (UOM), and conflicting distributor feeds. **Parametric AI** provides an autonomous full-stack pipeline that extracts, normalizes, arbitrates, and formats industrial technical data directly into enterprise distribution standards.
 
-Whether processing a single complex industrial part or ingesting ultra-wide catalogs (**2,500+ rows** and **1,000+ columns**), Parametric AI guarantees **100% data preservation (0% row/column truncation)** and delivers deterministic, query-first accuracy with visual audit trails.
+Whether auditing a single technical part with visual bounding-box provenance or batch-processing catalogs across **1,000+ SKUs**, Parametric AI guarantees **100% schema alignment with zero data truncation** and outputs the exact **252-Column Unilog Master Delivery Schema**.
 
 ---
 
-## 🚀 Key Features
+## 🚀 Key Modules & Capabilities
 
-### 1. 🔍 Autonomous Web Sourcing & Multi-Source Extraction
-- **Zero-Input Sourcing**: Automatically queries OEM domains via DuckDuckGo search to locate official manufacturer datasheets, manuals, and technical tables.
-- **Deep Document Ingestion**: Scrapes and parses high-density technical HTML, specification matrices, and multi-page engineering PDFs.
+### 1. 🔬 SpecLens™ Visual Spatial Provenance
+* **Ground-Truth Bounding Boxes**: Maps extracted attributes directly to their physical $(x_0, y_0, x_1, y_1)$ coordinate bounding boxes on original manufacturer PDF datasheets.
+* **Auditability**: Eliminates hallucinations by anchoring every numeric specification to verified document lines.
 
-### 2. 🧠 Gemini Flash Parametric AI Extraction
-- **50-Slot Attribute Extraction**: Parses dense engineering text into structured `(Key, Value, UOM)` triplets.
-- **252-Column Unilog Master Delivery Schema**: Formats raw specs into standard 252-column industrial commerce distribution sheets.
-- **Hierarchical Taxonomy Classification**: Maps products into structured Department (`dept`), Class (`class`), and Fine-grained classification paths.
+### 2. 📊 50-Slot Attribute Triplet Mapping & Unit Normalization
+* **Dynamic Triplet Extraction**: Formats technical specifications into structured `ATTRIBUTE_LABEL`, `ATTRIBUTE_VALUE`, and `ATTRIBUTE_UOM` triplets across 50 dedicated slots (150 columns).
+* **Pint Dimensional Harmonization**: Converts fractional and imperial measurements into standardized SI/metric units (e.g., `50-1/4 in` $\rightarrow$ `1276.35 mm`, `16 ft` $\rightarrow$ `4.88 m`, `45 lbs` $\rightarrow$ `20.41 kg`, `V`, `A`, `RPM`, `dBA`).
 
-### 3. 🔬 SpecLens™ Visual Spatial Provenance
-- **Audit-Ready Evidence**: Pinpoints the exact bounding-box coordinates $(x_0, y_0, x_1, y_1)$ on original manufacturer PDF datasheets for every extracted attribute.
-- **Human-in-the-Loop Validation**: Allows engineers and catalog managers to inspect source evidence and override values in real time.
+### 3. ⚖️ Multi-Source Truth Reconciliation & Conflict Arbitration
+* **Source Authority Hierarchy**: Ranks data sources based on domain reliability:
+  $$\text{Manufacturer PDF Datasheet (0.98)} > \text{Official OEM Web (0.92)} > \text{Distributor Feed (0.60)} > \text{E-Commerce Portal (0.40)}$$
+* **Conflict Audit Trail**: Detects conflicting specifications across multiple distributor feeds and arbitrates discrepancies using domain-level authority weighting.
 
-### 4. ⚖️ Truth Reconciliation & Conflict Resolution
-- **Multi-Source Conflict Detection**: Automatically flags discrepancies when manufacturer datasheets and distributor catalogs provide conflicting electrical, mechanical, or thermal ratings.
-- **Deterministic Priority Rules**: Resolves conflicting values using source authority hierarchies and confidence scoring.
+### 4. 🕸️ Interactive Knowledge Graph Matrix
+* **Relational Ontology**: Dynamically renders category nodes, electrical tolerances, compliance standards, and attribute relationships across industrial taxonomy paths.
 
-### 5. 📏 Industrial Unit Normalization
-- Converts arbitrary regional engineering units into standardized SI / Imperial equivalents (e.g., `PSI` ↔ `bar`, `HP` ↔ `kW`, `mm` ↔ `in`, `V`, `A`, `RPM`, `N·m`).
-- Standardizes international regulatory and compliance standards (`UL`, `CSA`, `CE`, `NEMA`, `ANSI`, `RoHS`).
+### 5. ⚡ Evaluator Batch Processor (252-Column Master Delivery Engine)
+* **Exact 252-Column Alignment**: Matches the sequence and formatting constraints of standard distribution deliverables.
+* **Strict Constraints Enforcement**:
+  * `INVOICE_DESC`: Hard-enforced $\le 40$ characters, 100% UPPERCASE.
+  * `MOBILE_DESC`: Hard-enforced $60–80$ characters, sentence case.
+* **Asset & OEM Discovery**: Resolves official manufacturer URLs, reference endpoints, specification sheets, and standardized image assets (`{BRAND}_{MPN}.jpg`).
 
-### 6. ⚡ Scalable Inverted Index & Dataset QA Engine
-- **Ultra-Wide & Deep Datasets**: Ingests and indexes massive datasets exceeding **2,500+ rows** and **1,000+ columns** with strict assertion checks:
-  $$\text{TOTAL CSV ROWS} == \text{TOTAL INDEXED ROWS}$$
-  $$\text{TOTAL CSV COLUMNS} == \text{TOTAL INDEXED COLUMNS}$$
-- **Query-First Retrieval**: Prevents generic catalog overviews when querying specific SKUs, models, or part numbers.
-- **Full-Catalog Ranking**: Answers superlative queries (*"Which product has the highest pressure?"*) by evaluating across all rows and columns in sub-millisecond memory lookups.
-- **Zero Hallucination Guarantee**: Returns explicit *not found* acknowledgments when items or specifications do not exist in the dataset.
+### 6. 🤖 Instant Dataset Intelligence QA Chatbot
+* **Zero-Cost Instant Reasoning**: Ingests and queries active SKUs or full 1,000+ SKU catalogs in under 300ms without requiring external API dependencies.
+* **Dual-Scope Routing**:
+  * **Active SKU Scope**: Answers specific queries on electrical ratings, conflict logs, regulatory certifications, and single attributes.
+  * **Entire Catalog Scope**: Computes brand distributions, total unique manufacturers, category breakdowns, and catalog-wide conflict audits.
 
 ---
 
@@ -55,28 +55,36 @@ Whether processing a single complex industrial part or ingesting ultra-wide cata
 
 ```mermaid
 flowchart TD
-    subgraph Input ["📥 Data Ingestion"]
-        A[CSV / Excel Catalog<br/>>1,000 Rows & >1,000 Cols] --> B[FastAPI Chunked Ingest Engine]
-        PDF[PDF Datasheets / Text] --> C[Document Parser Engine]
+    subgraph Ingestion ["📥 1. Multi-Modal Data Ingestion"]
+        A[Evaluator CSV / Excel Catalog<br/>1,000+ SKUs & Unseen Datasets]
+        PDF[Manufacturer Technical PDFs<br/>Engineering Datasheets & Blueprints]
     end
 
-    subgraph Processing ["⚙️ Processing & Enrichment Core"]
-        B --> D[Inverted Token & Identifier Indexer]
-        B --> E[Batch Autonomous Pipeline]
-        E --> F[Autonomous Web Search]
-        F --> G[Gemini Flash LLM Extraction]
-        G --> H[50-Slot Key/Value/UOM Mapper]
-        H --> I[Unit Normalizer & Standard Approvals]
-        I --> J[Truth Reconciler & Conflict Engine]
-        C --> K[SpecLens™ Spatial Evidence Engine]
+    subgraph Processing ["⚙️ 2. Core Processing & Normalization Engine"]
+        A --> B[Autonomous OEM Discovery<br/>DuckDuckGo & Domain Resolver]
+        B --> C[Gemini Flash LLM & Fast Parser]
+        C --> D[50-Slot Attribute Triplet Extractor<br/>Label, Value, UOM Triplet Array]
+        D --> E[Pint Unit Normalizer<br/>Fractional & SI / Metric Harmonization]
+        
+        PDF --> F[SpecLens™ Spatial Engine<br/>Bounding Box Coordinate Extraction x0, y0, x1, y1]
+        
+        E --> G[Truth Reconciler & Conflict Engine<br/>Authority Hierarchy: Datasheet 0.98 > Web 0.92 > Feed 0.60]
+        F --> G
+        
+        A --> H[Inverted Token & Identifier Indexer<br/>Zero-Truncation Row & Column Map]
     end
 
-    subgraph Intelligence ["🧠 Intelligence & Distribution"]
-        D --> L[Universal Dataset QA Chatbot<br/>Query-First + Ranking]
-        J --> M[252-Column Unilog Delivery Excel]
-        K --> N[Interactive Park UI Dashboard]
-        L --> N
-        M --> N
+    subgraph Knowledge ["🕸️ 3. Relational Knowledge Graph"]
+        G --> KG[Knowledge Graph Matrix<br/>Category Taxonomy, Standards & Component Links]
+    end
+
+    subgraph Intelligence ["🧠 4. Intelligence, UI & Production Delivery"]
+        G --> M[252-Column Unilog Master Deliverable<br/>Enforced Invoice <=40 & Mobile <=80 Rules]
+        H --> L[Dataset Intelligence QA Chatbot<br/>Dual-Scope: Active SKU & Entire Catalog QA]
+        F --> UI[Interactive Park UI Dashboard<br/>SpecLens Viewer & Attribute Override Audit]
+        KG --> UI
+        L --> UI
+        M --> UI
     end
 ```
 
@@ -84,42 +92,45 @@ flowchart TD
 
 ## 💻 Tech Stack
 
-- **Backend**: Python 3.10+, FastAPI, Uvicorn, Pandas, OpenPyXL, Pydantic, Requests, BeautifulSoup4
-- **AI & Reasoning**: Google Gemini Flash (`gemini-2.0-flash` / `gemini-1.5-flash`), Custom Token Inverted Indexer
-- **Frontend**: React 19, Vite 8, Lucide Icons, Canvas Confetti, Park UI Modern Dark-Mode Design System
-- **Testing**: FastAPI TestClient, Starlette, Pytest
+- **Backend & Data Processing**: Python 3.10+, FastAPI, Uvicorn, Pandas, OpenPyXL, Pint (Unit Normalization Engine), PyPDF (Spatial Coordinate Extraction), Pydantic, Requests, BeautifulSoup4, DuckDuckGo Search API
+- **AI, Reasoning & Indexing**: Google Gemini Flash (`gemini-2.0-flash` / `gemini-1.5-flash`), Zero-Cost Fast Inverted Token Indexer, Authority-Weighted Truth Reconciliation Engine
+- **Frontend & Visualization**: React 19, Vite 8, Lucide React, Canvas Confetti, Park UI Dark-Mode Design System (CSS Custom Properties & Micro-animations), Client-Side Stream Parser
+- **Testing & Quality Assurance**: FastAPI TestClient, Starlette, Pytest, Automated Dataset Parity & 252-Column Validation Suites (`test_large_dataset_qa.py`, `test_large_columns_dataset_qa.py`, `dry_run_test.py`)
 
 ---
-
 ## 📂 Project Structure
 
 ```bash
 parametric-ai/
 ├── backend/
-│   ├── main.py                   # FastAPI service & API endpoints
-│   ├── dataset_indexer.py        # Scalable inverted index engine (1,000+ rows/cols)
-│   ├── gemini_engine.py          # Gemini Flash AI reasoning & query-first chatbot
-│   ├── pipeline.py               # Autonomous batch catalog enrichment pipeline
-│   ├── unit_normalizer.py        # Industrial engineering unit conversion engine
-│   ├── truth_reconciler.py       # Multi-source conflict detection & resolution
-│   ├── knowledge_graph.py        # Product relationship & taxonomy graph
-│   ├── pdf_parser.py             # Spatial PDF bounding-box extractor
-│   └── dataset.py                # Built-in industrial product catalog
+│   ├── dataset_indexer.py            # Scalable inverted index & search engine (1,000+ rows/cols)
+│   ├── dataset.py                    # In-memory baseline industrial product catalog
+│   ├── extractor.py                  # Gemini Flash 50-slot structured attribute extraction
+│   ├── gemini_engine.py              # Query-first dataset reasoning & LLM chat engine
+│   ├── knowledge_graph.py            # Relational ontology & product taxonomy graph
+│   ├── main.py                       # FastAPI REST API service & endpoints
+│   ├── pdf_parser.py                 # Spatial PDF coordinate & bounding-box extractor
+│   ├── pipeline.py                   # Autonomous batch catalog enrichment pipeline
+│   ├── search_scraper.py             # DuckDuckGo search & OEM domain discovery scraper
+│   ├── truth_reconciler.py           # Multi-source authority-weighted conflict arbiter
+│   └── unit_normalizer.py            # Pint dimensional & SI / Metric normalization engine
 ├── src/
+│   ├── assets/                       # Static media, icons & vector assets
 │   ├── components/
-│   │   ├── BatchProcessor.jsx    # Evaluator batch CSV/Excel processing UI
-│   │   ├── SpecLensViewer.jsx    # Visual spatial PDF bounding-box evidence viewer
-│   │   ├── AIChatBot.jsx         # Contextual & dataset-wide conversational QA
-│   │   ├── ProductCatalog.jsx    # Interactive parametric catalog view
-│   │   └── AttributeTable.jsx    # Reconciled attribute table with edit overrides
-│   ├── App.jsx                   # Main application orchestrator
-│   └── index.css                 # Park UI design tokens and micro-animations
-├── test_large_dataset_qa.py      # QA test suite for 2,500+ row datasets
-├── test_large_columns_dataset_qa.py # QA test suite for 1,050+ column datasets
-├── test_chat_dataset.py          # Backend dataset chat & retrieval tests
-├── dry_run_test.py               # Full catalog pipeline dry-run validator
-├── package.json                  # Node.js dependencies (Vite + React)
-└── requirements.txt              # Python dependencies
+│   │   └── BatchProcessor.jsx        # 5-stage evaluator batch processor & 252-column generator
+│   ├── App.css                       # Application layout & UI styles
+│   ├── App.jsx                       # Main orchestrator (SpecLens, Chatbot QA, Reconciler)
+│   ├── index.css                     # Park UI dark-mode design system & micro-animations
+│   └── main.jsx                      # React 19 root mounting entrypoint
+├── dry_run_test.py                   # Full catalog pipeline dry-run validator
+├── index.html                        # Single Page Application HTML entrypoint
+├── package.json                      # Node.js dependencies & scripts (Vite + React 19)
+├── requirements.txt                  # Python dependencies (FastAPI, Pandas, OpenPyXL, Pint)
+├── test_chat_dataset.py              # Backend dataset chat & query retrieval tests
+├── test_large_columns_dataset_qa.py  # QA test suite for 1,000+ column ultra-wide datasets
+├── test_large_dataset_qa.py          # QA test suite for 2,500+ row dataset ingestion
+├── test_sample.csv                   # Sample validation dataset
+└── vite.config.js                    # Vite bundler & development server configuration
 ```
 
 ---
@@ -131,14 +142,16 @@ parametric-ai/
 - **Node.js 18+** & `npm` installed
 - *(Optional)* Google Gemini API Key (a deterministic zero-cost index engine runs natively without an API key)
 
+---
+
 ### 1. Clone Repository & Install Dependencies
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/parametric-ai.git
+git clone https://github.com/vineethbhatalevoor/unihack_parametric-ai.git
 cd parametric-ai
 
-# Install Python backend requirements
+# Install Python backend dependencies
 pip install -r requirements.txt
 
 # Install Frontend dependencies
@@ -148,21 +161,31 @@ npm install
 ### 2. Configure Environment (Optional)
 
 ```bash
-# Set Gemini API Key (optional for live LLM reasoning)
+# Create a .env file in the root directory (or set environment variables):
+# Linux / macOS
 export GEMINI_API_KEY="your-gemini-api-key-here"
+
+# Windows (PowerShell)
+$env:GEMINI_API_KEY="your-gemini-api-key-here"
+
+# Note: Parametric AI features a built-in offline parametric reasoning engine that works 100% locally with zero API cost. An external Gemini API key is only required for live dynamic web synthesis.
 ```
+
 
 ### 3. Run the Development Servers
 
-**Start Backend (FastAPI):**
+**Start the Python Backend (FastAPI):**
 ```bash
 python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+Backend API will be running at http://localhost:8000 (Interactive Docs: http://localhost:8000/docs)
 
 **Start Frontend (Vite + React):**
 ```bash
 npm run dev
 ```
+Frontend UI will be running at http://localhost:5173
+
 Deployment Phase
 *****yet to deploye
 

@@ -1,5 +1,5 @@
 """
-ForgeSpec AI - PDF & Unstructured Document Extraction Engine
+Parametric AI - PDF & Unstructured Document Extraction Engine
 Parses uploaded PDF datasheets, TXT files, and raw product text using PyPDF and pattern-based NLP.
 Extracts specifications, standard approvals, dimensions, and spatial line evidence coordinates.
 """
